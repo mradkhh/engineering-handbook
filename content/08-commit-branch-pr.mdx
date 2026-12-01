@@ -2,11 +2,16 @@
 
 Bu bob uch narsaning shaklini belgilaydi: branch nomi, commit xabari va PR. Shakl bir xil bo'lsa, tarixni o'qish, qidirish va avtomatik tekshirish oson bo'ladi.
 
-Asosiy zanjir shunday: bitta tiket — bitta branch — bitta PR — `dev`da bitta commit. Bobdagi har bir qoida shu zanjirni saqlaydi.
+Asosiy zanjir ikki xil:
+
+- yakka tiket — bitta branch — bitta PR — `dev`da bitta commit;
+- spec — bitta branch — bitta PR — `dev`da har tiketga bitta commit.
+
+Ikkalasida ham bitta tiket `dev`da bitta commit bo'ladi. Bobdagi har bir qoida shu zanjirni saqlaydi.
 
 ## Branch nomi
 
-<Term t="feature branch" /> nomi ikki qismdan iborat: tiket raqami va qisqa nom. Raqam branch'ni tiketga bog'laydi. Qisqa nom branch nima haqida ekanini aytadi.
+<Term t="feature branch" /> nomi ikki qismdan iborat: raqam va qisqa nom. Raqam — yakka tiket yoki spec raqami; u branch'ni issue'ga bog'laydi. Qisqa nom branch nima haqida ekanini aytadi.
 
 <Band id="BOSH-02" />
 
@@ -24,7 +29,7 @@ Asosiy zanjir shunday: bitta tiket — bitta branch — bitta PR — `dev`da bit
 
 `172-yangi-xabarlar-logikasi-va-boshqalar` — o'zbekcha va juda uzun.
 
-`41-43-ui-fixes` — bitta branch'da uchta tiket.
+`41-43-ui-fixes` — bitta branch'da uchta yakka tiket. Ular bitta ish bo'lsa, spec bo'ladi va branch spec raqamini oladi.
 
 </Dont>
 </DoDont>
@@ -120,16 +125,18 @@ Hook'ning aniq qoidalari va istisnolari, masalan `revert` commit'lari uchun, rep
 
 ## PR sarlavhasi va tanasi
 
-`dev`ga <Term t="PR" /> <Term t="squash-merge" /> bilan qo'shiladi. Squash-merge'da `dev`dagi yakuniy commit sarlavhasi PR sarlavhasidan olinadi. Shuning uchun PR sarlavhasi commit sarlavhasi bilan bir xil qoidaga bo'ysunadi.
+Yakka tiket <Term t="PR" />'i `dev`ga <Term t="squash-merge" /> bilan qo'shiladi. Squash-merge'da `dev`dagi yakuniy commit sarlavhasi PR sarlavhasidan olinadi. Shuning uchun uning sarlavhasi commit sarlavhasi bilan bir xil qoidaga bo'ysunadi.
+
+Spec PR'i <Term t="rebase-merge" /> bilan qo'shiladi. `dev`ga tiket commit'lari o'z sarlavhalari bilan tushadi, PR sarlavhasi git'ga tushmaydi. Shuning uchun spec PR'i spec nomini oladi.
 
 <Band id="PR-03" />
 
-PR tanasi shablon bo'yicha yoziladi. Shablon ikki qator va uch bo'limdan iborat:
+PR tanasi shablon bo'yicha yoziladi. Boshida issue qatorlari, keyin uch bo'lim:
 
 | Bo'lim | Nima yoziladi |
 |---|---|
-| `Tiket: #N — …` | Tiket raqami va sarlavhasi. Tiketni PR'ga bog'laydi, lekin yopmaydi. |
-| `Spec: #P — …` | Tiket spec ostida bo'lsa: spec raqami va qisqa nomi. |
+| `Tiket: #N — …` | Yakka tiket PR'ida: tiket raqami va sarlavhasi. Tiketni PR'ga bog'laydi, lekin yopmaydi. |
+| `Spec: #P — …` va `Tiketlar:` | Spec PR'ida: spec raqami va qisqa nomi, keyin har tiket qatori `#N — …`. |
 | Summary | PR nima qiladi: 2–5 qator, tiket tilida. |
 | Evidence | Ishlashini nima isbotlaydi: o'tgan tekshiruvlar, testlar, skrinshot. |
 | Merge Danger | Merge'dan keyin nima buzilishi mumkin: migratsiya, sozlama, boshqa jamoa. Xavf bo'lmasa — «Yo'q». |
@@ -139,6 +146,41 @@ PR tanasi shablon bo'yicha yoziladi. Shablon ikki qator va uch bo'limdan iborat:
 <Band id="PR-05" />
 
 <Band id="PR-T1" />
+
+Spec PR'ining tanasi shunday boshlanadi:
+
+```
+Spec: #301 — Hujjat imzosi
+Tiketlar:
+- #302 — Hujjat imzosi: vakolat va shablon modeli
+- #320 — Hujjat imzosi: imzo qo'yish va muhr
+- #323 — Hujjat imzosi: imzoni tahrirlash va olib tashlash
+```
+
+## Spec PR'idagi commit'lar
+
+Spec PR'ida commit'lar — tiketlar. Reviewer PR'ni commit-ma-commit o'qiydi, har commit'ni o'z tiketining qabul mezonlari bilan solishtiradi (REVIEW-02). Bu faqat har tiket aniq bitta commit bo'lsa ishlaydi.
+
+<Band id="PR-10" />
+
+Review paytida tuzatish alohida `fixup!` commit bo'lib qo'shiladi: reviewer faqat yangi commit'ni o'qiydi (JAVOB-02).
+
+<Terminal>{`
+$ git commit --fixup <tiket commit'ining hash'i>
+$ git push
+`}</Terminal>
+
+Approve'dan keyin, merge'dan oldin ega `fixup!` commit'larni o'z tiket commit'lariga qo'shadi. Baza o'zgarmaydi, shuning uchun kod approve qilingani bilan bir xil qoladi:
+
+<Terminal>{`
+$ git rebase --autosquash $(git merge-base HEAD origin/dev)
+$ git diff <approve qilingan commit> HEAD   # bo'sh bo'lishi shart
+$ git push --force-with-lease --force-if-includes
+`}</Terminal>
+
+`git rebase --autosquash` interaktiv emas, agent ham ishlata oladi (git 2.44+). Spec branch'ini faqat egasi rebase va force-push qiladi (BOSH-04).
+
+<Band id="PR-11" />
 
 <Note>
 
@@ -167,20 +209,20 @@ Kichik PR tez va sifatli review qilinadi. Katta PR'da reviewer muhim xatoni ko'r
 
 <Band id="PR-08" />
 
-PR katta bo'lib ketsa, tiketni bo'lish kerak. Bo'lish tiket darajasida qilinadi: har bir bo'lak o'z tiketi, o'z branch'i va o'z PR'i bilan.
+Yakka tiket PR'i katta bo'lib ketsa, u spec'ga aylanadi: har bo'lak o'z tiketi va o'z commit'i bilan, hammasi bitta branch va bitta PR'da. Spec PR'ining umumiy hajmini spec hajmi cheklaydi (SPEC-05).
 
 ## Kim merge qiladi
 
 PR'ni muallifning o'zi merge qiladi. U buni review qaroridan keyin qiladi: reviewer'ning <Term t="approve" />'i yoki, jamoada boshqa odam bo'lmasa, PR'ga yozilgan mustaqil agent review'i (MERGE-01).
 
-Xavfli PR'lar alohida belgi bilan belgilanadi. Bunday PR'ni <Term t="release owner" /> merge qiladi va o'z spec'ining riskli tiketlari bilan bitta guruhda (spec'siz bo'lsa yolg'iz) <Term t="promote" /> qiladi. Qaysi PR xavfli ekani va belgining nomi repo profilida yoziladi. Odatda bular: migratsiya, pul mantig'i, rollar va huquqlar, CI fayllari, yangi env kaliti.
+Xavfli PR'lar alohida belgi bilan belgilanadi. Bunday PR'ni <Term t="release owner" /> merge qiladi va alohida <Term t="promote" /> qiladi: spec PR'i — butun spec bilan, yakka tiket — yolg'iz. Qaysi PR xavfli ekani va belgining nomi repo profilida yoziladi. Odatda bular: migratsiya, pul mantig'i, rollar va huquqlar, CI fayllari, yangi env kaliti.
 
 <Steps>
 
 1. Review qarori borligini tekshiring (MERGE-01).
 2. PR'da xavf belgisi yo'qligini tekshiring. Belgi bo'lsa, merge'ni release owner'ga qoldiring.
-3. «Squash and merge» tugmasini bosing.
-4. Commit sarlavhasi PR sarlavhasi bilan bir xil ekanini tekshiring.
+3. Yakka tiket uchun «Squash and merge», spec uchun «Rebase and merge» tugmasini bosing (MERGE-02).
+4. Squash'da commit sarlavhasi PR sarlavhasi bilan bir xil ekanini tekshiring. Rebase'da har commit sarlavhasida o'z tiket raqami borligini tekshiring.
 5. Merge qiling. Branch avtomatik o'chiriladi.
 
 </Steps>
@@ -195,9 +237,9 @@ GitHub uch usulni taklif qiladi. Bizda har bir usulning o'z joyi bor.
 
 | Usul | Qayerda | Nima uchun |
 |---|---|---|
-| Squash and merge | feature PR → `dev` | Bitta tiket `dev`da bitta commit bo'ladi. |
+| Squash and merge | yakka tiket PR'i → `dev` | Bitta tiket `dev`da bitta commit bo'ladi. |
+| Rebase and merge | spec PR'i → `dev` | Har tiket `dev`da o'z commit'i bo'lib qoladi: kuzatuv, promote va revert tiket darajasida ishlaydi. |
 | Create a merge commit | release PR → `main` | `main` tarixi `beta`dagi aniq commit'larni saqlaydi. |
-| Rebase and merge | hech qayerda | O'chirilgan: commit'lar boshqa hash bilan qayta yoziladi va tiket bilan bog'liqlik yo'qoladi. |
 
 <Band id="RELIZ-07" />
 
@@ -211,10 +253,11 @@ GitHub uch usulni taklif qiladi. Bizda har bir usulning o'z joyi bor.
 
 ## Eslab qoling
 
-- Bitta tiket — bitta branch — bitta PR — `dev`da bitta commit.
+- Yakka tiket — bitta branch — bitta PR — `dev`da bitta commit.
+- Spec — bitta branch, bitta egasi, bitta PR; har tiket — bitta commit.
 - Branch nomi: `<N>-<slug>`, inglizcha, 2–5 so'z.
 - Commit va PR sarlavhasi: `type(scope): sarlavha (#N)`.
 - Commit tanasi «nima uchun»ni yozadi. Agent yozgan kodga `Co-Authored-By` qo'shiladi.
-- PR tanasi: `Tiket:` va `Spec:` qatorlari, Summary, Evidence, Merge Danger. `Closes` yo'q.
-- Feature PR faqat `dev`ga, squash-merge bilan. Release PR `main`ga, merge commit bilan.
-- PR 400 qatordan oshmasin. Review qarorisiz merge yo'q.
+- Yakka tiket PR'i: `Tiket:` qatori; spec PR'i: `Spec:` va `Tiketlar:`. Keyin Summary, Evidence, Merge Danger. `Closes` yo'q.
+- Feature PR faqat `dev`ga: yakka tiket — squash, spec — rebase. Release PR `main`ga, merge commit bilan.
+- Yakka tiket PR'i va spec'ning har tiket commit'i 400 qatordan oshmasin. Review qarorisiz merge yo'q.

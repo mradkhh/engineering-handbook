@@ -23,7 +23,7 @@ Dasturchining vazifalari:
 - Kod va testlarni yozadi yoki agentga yozdiradi. Agent yozgan kod uchun ham dasturchi javob beradi.
 - Push'dan oldin local tekshiruv o'tganini ko'radi.
 - PR ochadi, review so'raydi va har bir izohga javob beradi.
-- Approve'dan keyin PR'ni squash-merge qiladi. Xavfli PR'ni release owner merge qiladi (11-bob).
+- Approve'dan keyin PR'ni merge qiladi: yakka tiketni squash, spec'ni rebase bilan. Xavfli PR'ni release owner merge qiladi (11-bob).
 - Merge'dan keyin branch va worktree'ni o'chiradi.
 
 ## Reviewer
@@ -68,7 +68,7 @@ Repo'da agent uchun himoya hook'i bor: u xavfli git buyruqlarini to'xtatadi. Age
 | Feature branch'ni push qilish | ✓ | — | ✓ | buyruq bilan |
 | PR ochish | ✓ | — | ✓ | buyruq bilan |
 | Approve berish | boshqaning PR'iga | ✓ | ✓ | ✕ |
-| PR'ni `dev`ga squash-merge qilish | review qaroridan keyin | — | ✓ | ✕ |
+| PR'ni `dev`ga merge qilish | review qaroridan keyin | — | ✓ | ✕ |
 | Xavfli PR'ni merge qilish | ✕ | ✕ | ✓ | ✕ |
 | `dev`/`beta`/`main`ga push | ✕ | ✕ | ✓ | ✕ |
 | Promote va release | ✕ | ✕ | ✓ | ✕ |

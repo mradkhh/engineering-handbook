@@ -1,9 +1,9 @@
-// Kod va commit: tiket branch'ida o'zgarish commit qilinadi.
+// Kod va commit: feature branch'ida o'zgarish commit qilinadi.
 export default {
    kod: "COMMIT",
-   belgilar: ["Tiket branch'ida o'zgarishni commit qilish kerak"],
+   belgilar: ["Feature branch'ida o'zgarishni commit qilish kerak"],
    ijrochi: "Dasturchi yoki agent",
-   shart: ["Tiket branch'i ochilgan (BOSH)"],
+   shart: ["Feature branch'i ochilgan (BOSH)"],
    bandlar: [
       {
          id: "COMMIT-01",
@@ -37,7 +37,7 @@ export default {
          id: "COMMIT-T1",
          daraja: "taqiq",
          tekshiruvchi: "hook",
-         matn: "Himoyalangan branch'da commit qilinmaydi; commit faqat tiket branch'ida.",
+         matn: "Himoyalangan branch'da commit qilinmaydi; commit faqat feature branch'ida.",
          manba: ["07#3"],
       },
       {
@@ -56,7 +56,7 @@ export default {
          yoq: null,
       },
    ],
-   tugash: ["O'zgarish tiket branch'ida commit qilingan, sarlavhasi COMMIT-01 shaklida"],
+   tugash: ["O'zgarish feature branch'ida commit qilingan, sarlavhasi COMMIT-01 shaklida"],
    murojaat: "Release owner",
    handbook: ["2", "7", "8"],
 };

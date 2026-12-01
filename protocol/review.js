@@ -16,14 +16,14 @@ export default {
          id: "REVIEW-02",
          daraja: "majburiy",
          tekshiruvchi: "reviewer",
-         matn: "Tiketning har qabul mezoni PR'dagi kod yoki test bilan solishtiriladi. Agent yozgan PR odam yozgani kabi to'liq ko'riladi.",
+         matn: "Tiketning har qabul mezoni PR'dagi kod yoki test bilan solishtiriladi. Spec PR'i commit-ma-commit ko'riladi: har tiket commit'i o'z tiketining qabul mezonlari bilan. Agent yozgan PR odam yozgani kabi to'liq ko'riladi.",
          manba: ["09#2", "09#3"],
       },
       {
          id: "REVIEW-03",
          daraja: "majburiy",
          tekshiruvchi: "reviewer",
-         matn: "PR sarlavhasi va matni PR protocol'iga mos (PR-03 … PR-06, PR-T1). Evidence'da tekshiruv o'tgani yozilmagan PR'ga approve berilmaydi.",
+         matn: "PR sarlavhasi va matni PR protocol'iga mos (PR-03 … PR-06, PR-10, PR-T1). Evidence'da tekshiruv o'tgani yozilmagan PR'ga approve berilmaydi.",
          manba: ["10#7"],
       },
       {

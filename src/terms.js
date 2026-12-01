@@ -72,7 +72,16 @@ export const terms = {
    },
    "feature branch": {
       cat: "Branch va tarix",
-      def: "Bitta tiket uchun ochilgan qisqa muddatli branch. Nomi `<tiket raqami>-<qisqa-nom>`.",
+      def: "Yakka tiket yoki spec uchun ochilgan qisqa muddatli branch; yordamchi branch ham feature branch. Nomi `<raqam>-<qisqa-nom>`.",
+   },
+   "spec branch": {
+      cat: "Branch va tarix",
+      def: "Spec'ning hamma tiketlari bajariladigan feature branch. Nomi `<spec raqami>-<qisqa-nom>`. Bitta egasi bor: faqat u commit, push va rebase qiladi.",
+      ok: "Tiket commit'ini spec branch'iga cherry-pick qildim.",
+   },
+   "yordamchi branch": {
+      cat: "Branch va tarix",
+      def: "Spec branch'idan ochilgan, bitta tiket uchun branch: boshqa odam yoki parallel agent ishlaydi. PR olmaydi; ega uning commit'ini spec branch'iga cherry-pick qiladi.",
    },
    "integration branch": {
       cat: "Branch va tarix",
@@ -101,8 +110,13 @@ export const terms = {
    },
    "squash-merge": {
       cat: "Branch va tarix",
-      def: "PR'ning barcha commit'larini bitta commit qilib maqsad branch'ga qo'shadi. Commit sarlavhasi PR sarlavhasidan olinadi.",
+      def: "PR'ning barcha commit'larini bitta commit qilib maqsad branch'ga qo'shadi. Commit sarlavhasi PR sarlavhasidan olinadi. Yakka tiket PR'i shunday qo'shiladi.",
       ok: "PR'ni squash-merge qildim.",
+   },
+   "rebase-merge": {
+      cat: "Branch va tarix",
+      def: "PR'ning commit'larini maqsad branch'ga bittadan, yangi hash bilan, merge commit'siz qo'shadi. Commit sarlavhalari o'zgarmaydi. Spec PR'i shunday qo'shiladi.",
+      ok: "Spec PR'ini rebase-merge qildim.",
    },
    "cherry-pick": {
       cat: "Branch va tarix",
@@ -113,6 +127,16 @@ export const terms = {
       def: "Eski commit'ning teskarisini yangi commit sifatida qo'shadi. Tarix qayta yozilmaydi.",
       ok: "Xato commit'ni revert qildim.",
       bad: "Commit'ni o'chirib tashladim.",
+   },
+   "fixup! commit": {
+      cat: "Branch va tarix",
+      def: "Oldingi commit'ning tuzatishi: `git commit --fixup <hash>` yaratadi, sarlavhasi `fixup! <asl sarlavha>`. Autosquash uni asl commit'ga qo'shadi.",
+      ok: "Review izohini fixup! commit bilan tuzatdim.",
+   },
+   autosquash: {
+      cat: "Branch va tarix",
+      def: "Rebase paytida har `fixup!` commit'ni o'z asl commit'iga qo'shish: `git rebase --autosquash <baza>`. Commit'lar yangi hash oladi.",
+      ok: "Approve'dan keyin fixup! commit'larni autosquash qildim.",
    },
    amend: {
       cat: "Branch va tarix",
@@ -315,11 +339,11 @@ export const terms = {
    },
    spec: {
       cat: "Agent oqimi",
-      def: "Katta ishning to'liq tavsifi: muammo, yechim, user story'lar, qarorlar, testlar. `/to-spec` yozadi.",
+      def: "Bitta tiketga sig'maydigan ishning to'liq tavsifi: muammo, yechim, user story'lar, qarorlar, testlar. `/to-spec` yozadi. Spec bitta branch'da, bitta egasi bilan, bitta PR'da bajariladi.",
    },
    ticket: {
       cat: "Agent oqimi",
-      def: "Spec'ning bitta PR'da bajariladigan bo'lagi. O'zbekchada «tiket». Bitta tiket — bitta commit.",
+      def: "Ishning bitta qadami: spec'ning vertikal bo'lagi yoki spec'siz yakka tiket. O'zbekchada «tiket». Bitta tiket — `dev`da bitta commit. Yakka tiket o'z PR'ini oladi, spec tiketi — spec PR'ida commit.",
    },
    "acceptance criteria": {
       cat: "Agent oqimi",
@@ -365,7 +389,7 @@ export const terms = {
    },
    "risk label": {
       cat: "PR va review",
-      def: "Xavfli PR'ga qo'yiladigan belgi. Bunday PR'ni release owner merge qiladi va o'z spec'ining riskli tiketlari bilan bitta guruhda (spec'siz bo'lsa yolg'iz) promote qiladi. Nomi repo profilida.",
+      def: "Xavfli PR'ga qo'yiladigan belgi. Bunday PR'ni release owner merge qiladi va alohida promote qiladi: spec — yaxlit, yakka tiket — yolg'iz. Nomi repo profilida.",
    },
    WIP: {
       cat: "PR va review",

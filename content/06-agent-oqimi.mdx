@@ -45,11 +45,14 @@ Grilling — agentning savol-javob usuli. Agent qarorlarni daraxt shaklida ko'ra
 
 `/to-tickets` spec'ni <Term t="ticket">tiket</Term>larga bo'ladi. Har bir tiket:
 
-- bitta PR'da bajariladi;
+- vertikal bo'lak: o'zicha tekshirsa bo'ladigan natija beradi (SPEC-04);
+- spec branch'ida bitta commit bo'ladi;
 - o'zining qabul mezonlariga ega;
 - boshqa tiketga bog'liq bo'lsa, «blocked by» bilan belgilanadi.
 
-Tiketlar spec issue'ning ichki issue'lari (sub-issue) bo'ladi.
+Tiketlar spec issue'ning ichki issue'lari (sub-issue) bo'ladi. Spec'ning o'zi bitta branch va bitta PR'da bajariladi: tiketlar alohida PR olmaydi.
+
+<Band id="AGENT-01" />
 
 ## Triage belgilari
 

@@ -183,7 +183,7 @@ export function EnvironmentsDiagram() {
       { y: 338, branch: "main", env: "prod · xodimlar va mijozlar", ci: "gate + deploy", kind: "prod" },
    ];
    const arrows = [
-      { y: 84, label: "PR → squash-merge", who: "muallif, approve'dan keyin" },
+      { y: 84, label: "PR → squash / rebase-merge", who: "muallif, approve'dan keyin" },
       { y: 192, label: "promote: fast-forward + push", who: "release owner, odatda kuniga bir marta" },
       { y: 300, label: "release PR → merge commit", who: "release owner, release window'da" },
    ];

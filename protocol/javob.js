@@ -16,7 +16,7 @@ export default {
          id: "JAVOB-02",
          daraja: "tavsiya",
          tekshiruvchi: "reviewer",
-         matn: "Review boshlangach tuzatishlar yangi commit bilan qo'shiladi; `--amend` va interaktiv rebase ishlatilmaydi.",
+         matn: "Review boshlangach tuzatishlar yangi commit bilan qo'shiladi; `--amend` va interaktiv rebase ishlatilmaydi. Spec PR'ida tuzatish `git commit --fixup <tiket commit'i>` bilan yoziladi; `fixup!` commit'lar approve'dan keyin o'z tiket commit'iga autosquash qilinadi (PR-10).",
          manba: ["09#8"],
       },
       {

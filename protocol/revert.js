@@ -12,25 +12,25 @@ export default {
          id: "REVERT-01",
          daraja: "majburiy",
          tekshiruvchi: "reviewer",
-         matn: "Himoyalangan branch'dagi xato faqat revert bilan qaytariladi (UM-T2). Revert asl tiket bilan: integration branch'dan `<N>-revert-<qisqa-nom>` branch, `N` — xato commit'ning tiket raqami.",
+         matn: "Himoyalangan branch'dagi xato faqat revert bilan qaytariladi (UM-T2). Revert asl tiket bilan: integration branch'dan `<N>-revert-<qisqa-nom>` branch, `N` — xato commit'ning tiket raqami; butun spec qaytarilsa — spec raqami.",
       },
       {
          id: "REVERT-02",
          daraja: "majburiy",
          tekshiruvchi: "reviewer",
-         matn: "Commit `git revert <hash>` bilan yaratiladi (squash-merge bo'lgan PR — bitta revert). PR sarlavhasi PR-03 shaklida, turi `revert`: `revert(<scope>): <asl sarlavha> (#N)`.",
+         matn: "Commit `git revert <hash>` bilan yaratiladi: har tiket commit'i — bitta revert. Bitta tiket revert PR'i squash bilan qo'shiladi, sarlavhasi PR-03 shaklida, turi `revert`: `revert(<scope>): <asl sarlavha> (#N)`. Butun spec qaytarilsa, uning tiket commit'lari teskari tartibda revert qilinadi, hammasi bitta revert PR'ida: sarlavhasi `revert: <Spec nomi> (#P)`, har commit — `Revert \"<asl sarlavha>\"` (COMMIT-01 istisnosi), PR «Rebase and merge» bilan qo'shiladi; PR-10 unga qo'llanmaydi.",
       },
       {
          id: "REVERT-03",
          daraja: "majburiy",
          tekshiruvchi: "reviewer",
-         matn: "Revert PR orqali `dev`ga boradi (PR protocol'i); matnida `Tiket: #N` va revert sababi. Keyin promote qilinadi.",
+         matn: "Revert PR orqali `dev`ga boradi (PR protocol'i); matnida `Tiket: #N` (butun spec — `Spec: #P`) va revert sababi. Keyin promote qilinadi.",
       },
       {
          id: "REVERT-04",
          daraja: "majburiy",
          tekshiruvchi: "release owner",
-         matn: "Revert merge bo'lgach asl tiket ochiq turadi (yopilgan bo'lsa, izoh bilan qayta ochiladi), «Tayyor» bosqichiga qaytadi va `beta-ok` label'i olinadi.",
+         matn: "Revert merge bo'lgach har qaytarilgan tiket ochiq turadi (yopilgan bo'lsa, izoh bilan qayta ochiladi), «Tayyor» bosqichiga qaytadi va `beta-ok` label'i olinadi.",
       },
       {
          id: "REVERT-05",
@@ -42,7 +42,7 @@ export default {
    qarorlar: [],
    tugash: [
       "Revert `dev`da va promote qilingan; beta deploy statusi yashil",
-      "Asl tiket «Tayyor»da, `beta-ok`siz; tuzatish tiketi ochilgan",
+      "Har qaytarilgan tiket «Tayyor»da, `beta-ok`siz; tuzatish tiketi ochilgan",
       "Qisqa tahlil yozilgan (UM-08)",
    ],
    murojaat: "Release owner",

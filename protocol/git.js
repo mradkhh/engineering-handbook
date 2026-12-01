@@ -2,7 +2,7 @@
 export default {
    kod: "GIT",
    belgilar: [
-      "Commit noto'g'ri branch'da (local `dev` yoki boshqa tiketning branch'i)",
+      "Commit noto'g'ri branch'da (local `dev` yoki boshqa feature branch)",
       "Rebase buzildi yoki commit yo'qoldi",
       "`git pull` «Not possible to fast-forward» bilan to'xtadi",
       "`dev`, `beta` yoki `main`ga tasodifan push qilindi",
@@ -20,7 +20,7 @@ export default {
          id: "GIT-02",
          daraja: "majburiy",
          tekshiruvchi: "muallif",
-         matn: "Push qilinmagan commit noto'g'ri branch'da: undan to'g'ri tiket branch'i ochiladi (`git switch -c <N>-<slug>`); boshqa tiket branch'iga tushgan commit to'g'ri branch'ga cherry-pick qilinib, noto'g'ri branch'dan olib tashlanadi (push qilingan bo'lsa — GIT-06). Local `dev` remote holatiga `dev`da turmagan holda qaytariladi: `git branch -f dev origin/dev`. Remote'dagi himoyalangan branch'ga tegilmaydi.",
+         matn: "Push qilinmagan commit noto'g'ri branch'da: undan to'g'ri feature branch'i ochiladi (`git switch -c <N>-<slug>`); boshqa feature branch'iga tushgan commit to'g'ri branch'ga cherry-pick qilinib, noto'g'ri branch'dan olib tashlanadi (push qilingan bo'lsa — GIT-06). Local `dev` remote holatiga `dev`da turmagan holda qaytariladi: `git branch -f dev origin/dev`. Remote'dagi himoyalangan branch'ga tegilmaydi.",
       },
       {
          id: "GIT-03",

@@ -32,7 +32,7 @@ Aniq xabar tuzatishni tezlashtiradi. Taxmin emas, fakt yozing.
 <Steps>
 
 1. Xato commit'ning hash'ini toping: `git log --oneline origin/dev`.
-2. `origin/dev`dan revert branch'ini oching. Nomi: `<tiket raqami>-revert-<qisqa-nom>`.
+2. `origin/dev`dan revert branch'ini oching. Nomi: `<tiket raqami>-revert-<qisqa-nom>`; butun spec qaytarilsa — spec raqami.
 3. Revert qiling: `git revert <hash>`.
 4. Push qiling va PR oching. PR tavsifida sababni yozing.
 5. Review'dan keyin PR'ni `dev`ga merge qiling.
@@ -50,7 +50,7 @@ $ git push
 
 <Note>
 
-Squash-merge bo'lgan PR `dev`da bitta commit bo'ladi. Shuning uchun butun PR'ni bitta `git revert` bilan qaytarish mumkin.
+Har tiket `dev`da bitta commit. Shuning uchun bitta tiketni bitta `git revert` bilan qaytarish mumkin, spec'ning qolganiga tegmasdan. Butun spec qaytarilsa, uning tiket commit'lari teskari tartibda revert qilinadi (REVERT-02).
 
 </Note>
 
@@ -125,7 +125,7 @@ Sir hali push qilinmagan bo'lsa, ish osonroq. O'z branch'ingizda `git commit --a
 
 ## Commit noto'g'ri branch'da
 
-Siz local `dev`da yoki boshqa tiketning branch'ida commit qildingiz. Commit hali push qilinmagan.
+Siz local `dev`da yoki boshqa ishning branch'ida commit qildingiz. Commit hali push qilinmagan.
 
 <Steps>
 
@@ -140,7 +140,7 @@ Siz local `dev`da yoki boshqa tiketning branch'ida commit qildingiz. Commit hali
 
 </Note>
 
-Commit boshqa tiketning branch'iga tushgan bo'lsa, uni to'g'ri branch'ga <Term t="cherry-pick" /> qiling. Keyin eski branch'dan olib tashlang. Eski branch push qilingan bo'lsa, keyingi push `--force-with-lease --force-if-includes` bilan bo'ladi.
+Commit boshqa ishning branch'iga tushgan bo'lsa, uni to'g'ri branch'ga <Term t="cherry-pick" /> qiling. Keyin eski branch'dan olib tashlang. Eski branch push qilingan bo'lsa, keyingi push `--force-with-lease --force-if-includes` bilan bo'ladi.
 
 ## Rebase buzildi yoki commit yo'qoldi: reflog
 
