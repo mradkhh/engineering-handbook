@@ -29,7 +29,7 @@ export default {
          id: "BOSH-04",
          daraja: "majburiy",
          tekshiruvchi: "reviewer",
-         matn: "Spec branch'ining bitta egasi bor — spec'ni bajarayotgan dasturchi. Spec branch'iga faqat egasi commit va push qiladi, uni faqat egasi rebase qiladi. Boshqa odam yoki parallel agent tiketni yordamchi branch'da bajaradi: `<N>-<slug>` (`N` — tiket raqami), spec branch'idan ochiladi va PR olmaydi. Ega tiket commit'ini spec branch'iga `git cherry-pick` qiladi; yordamchi branch TOZA-05 bo'yicha o'chiriladi.",
+         matn: "Spec branch'ining bitta egasi bor — spec'ni bajarayotgan dasturchi. Spec branch'iga faqat egasi commit va push qiladi, uni faqat egasi rebase qiladi. Boshqa odam yoki parallel agent tiketni yordamchi branch'da bajaradi: `<N>-<slug>` (`N` — tiket raqami), spec branch'idan ochiladi va PR olmaydi. Yordamchi branch topshirishdan oldin bitta commit bo'ladi; ega uni spec branch'iga `git cherry-pick` qiladi, yordamchi branch TOZA-05 bo'yicha o'chiriladi.",
       },
       {
          id: "BOSH-T1",

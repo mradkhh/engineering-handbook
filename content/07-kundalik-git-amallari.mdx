@@ -138,6 +138,8 @@ Siz ishlayotganda boshqalar `dev`ga yangi commit'lar qo'shadi. Branch'ingizni sh
 
 <Band id="MOS-01" />
 
+<Band id="MOS-04" />
+
 <Band id="MOS-T1" />
 
 <Band id="UM-T2" />
@@ -281,6 +283,33 @@ Misolda worktree'lar `../worktrees/` papkasida. Aniq joy repo profilida yoziladi
 Squash- yoki rebase-merge'dan keyin `git branch -d` branch'ni o'chirmaydi. Sabab: commit'laringiz `dev`ga yangi hash bilan kirgan. PR merge bo'lganini GitHub'da tekshiring, keyin `-D` bilan o'chiring.
 
 </Warning>
+
+## Spec'da parallel ish: yordamchi branch
+
+Spec branch'ining egasi bitta (BOSH-04). Boshqa odam yoki parallel agent spec tiketini yordamchi branch'da qiladi. U spec branch'idan ochiladi va PR olmaydi.
+
+<Terminal>{`
+# yordamchi: spec branch'idan branch
+$ git fetch origin
+$ git worktree add ../worktrees/320-sign-stamp \\
+    -b 320-sign-stamp --no-track origin/301-document-sign
+# ... ish, testlar; topshirishdan oldin bitta commit
+$ git commit -m "feat(document-sign): imzo qo'yish va muhr (#320)"
+# spec branch'i o'zgargan bo'lsa
+$ git fetch origin && git rebase --fork-point origin/301-document-sign
+
+# ega: commit'ni spec branch'iga olish
+$ git switch 301-document-sign
+$ git cherry-pick 320-sign-stamp
+$ git cherry 301-document-sign 320-sign-stamp
+- 7c9e2a1...          # «-» — commit spec branch'ida bor
+$ git worktree remove ../worktrees/320-sign-stamp
+$ git branch -D 320-sign-stamp   # odam, TOZA-05 dan keyin
+`}</Terminal>
+
+<Band id="BOSH-04" />
+
+<Band id="TOZA-05" />
 
 ## Holatni o'qish
 

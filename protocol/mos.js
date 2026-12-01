@@ -9,7 +9,7 @@ export default {
          id: "MOS-01",
          daraja: "majburiy",
          tekshiruvchi: "reviewer",
-         matn: "Feature branch'i faqat `git fetch origin` va `git rebase origin/dev` bilan yangilanadi; integration branch feature branch'iga merge qilinmaydi. Yordamchi branch (BOSH-04) shu yo'l bilan spec branch'iga rebase qilinadi.",
+         matn: "Feature branch'i faqat `git fetch origin` va `git rebase origin/dev` bilan yangilanadi; integration branch feature branch'iga merge qilinmaydi. Yordamchi branch (BOSH-04) spec branch'iga `git rebase --fork-point origin/<spec branch>` bilan rebase qilinadi: ega spec branch'ini qayta yozgan bo'lsa ham eski spec commit'lari qayta qo'yilmaydi.",
          manba: ["07#5"],
       },
       {
@@ -48,7 +48,7 @@ export default {
          yoq: null,
       },
    ],
-   tugash: ["Feature branch'i `origin/dev` ustida; push qilingan bo'lsa, GIT-06 bo'yicha push qilingan"],
+   tugash: ["Feature branch'i `origin/dev` ustida (yordamchi branch — spec branch ustida); push qilingan bo'lsa, GIT-06 bo'yicha push qilingan"],
    murojaat: "Release owner",
    handbook: ["7", "12"],
 };

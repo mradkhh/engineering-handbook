@@ -2,7 +2,7 @@
 export default {
    kod: "TOZA",
    belgilar: ["PR `dev`ga merge bo'ldi, lokal branch yoki worktree qoldi", "Yordamchi branch'ning commit'i spec branch'iga olindi (BOSH-04)"],
-   ijrochi: "PR muallifi",
+   ijrochi: "PR muallifi yoki yordamchi branch muallifi",
    shart: ["PR merge bo'lgan (MERGE) yoki yordamchi branch'ning commit'i spec branch'ida"],
    bandlar: [
       {
@@ -21,7 +21,7 @@ export default {
          id: "TOZA-03",
          daraja: "majburiy",
          tekshiruvchi: "muallif",
-         matn: "Lokal branch `git branch -d <N>-<slug>` bilan o'chiriladi. Squash- yoki rebase-merge'dan keyin `-d` rad etsa va TOZA-01 o'tgan bo'lsa, odam uni `git branch -D` bilan o'chiradi.",
+         matn: "Lokal branch `git branch -d <N>-<slug>` bilan o'chiriladi. Squash- yoki rebase-merge'dan keyin `-d` rad etsa va TOZA-01 (yordamchi branch'da — TOZA-05) o'tgan bo'lsa, odam uni `git branch -D` bilan o'chiradi.",
       },
       {
          id: "TOZA-04",
@@ -33,7 +33,7 @@ export default {
          id: "TOZA-05",
          daraja: "majburiy",
          tekshiruvchi: "muallif",
-         matn: "Yordamchi branch (BOSH-04) PR'siz o'chiriladi: avval `git cherry <spec branch'i> <yordamchi branch>` har commit'ni `-` bilan ko'rsatadi, ya'ni har commit spec branch'ida bor. Push qilingan bo'lsa, remote branch ham o'chiriladi.",
+         matn: "Yordamchi branch (BOSH-04) PR'siz o'chiriladi: avval `git cherry <spec branch'i> <yordamchi branch>` har commit'ni `-` bilan ko'rsatadi, ya'ni har commit spec branch'ida bor. `git cherry` ega cherry-pick qilgandan darhol keyin, spec branch'i qayta yozilishidan oldin yuritiladi; keyin u `-` ko'rsatmasa, o'chirishni release owner hal qiladi. Push qilingan bo'lsa, remote branch ham o'chiriladi.",
       },
       {
          id: "TOZA-T1",
@@ -43,7 +43,7 @@ export default {
       },
    ],
    qarorlar: [],
-   tugash: ["Merge bo'lgan tiketning lokal branch'i va worktree'si yo'q"],
+   tugash: ["Merge bo'lgan tiketning yoki topshirilgan yordamchi branch'ning lokal branch'i va worktree'si yo'q"],
    murojaat: "Release owner",
    handbook: ["5", "7"],
 };

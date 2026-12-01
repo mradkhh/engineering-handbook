@@ -77,8 +77,8 @@ export default {
       {
          id: "PR-10",
          daraja: "majburiy",
-         tekshiruvchi: "reviewer",
-         matn: "Spec PR'ida har tiket aniq bitta commit: sarlavhasi COMMIT-01 shaklida, `N` — o'sha tiket raqami. Tiketsiz commit qolmaydi. Review paytida tuzatish `fixup!` commit bo'lib qo'shiladi (JAVOB-02). Approve'dan keyin, merge'dan oldin ular bazani o'zgartirmasdan o'z tiket commit'iga qo'shiladi: `git rebase --autosquash $(git merge-base HEAD origin/dev)`. Natijadagi kod approve qilingan commit bilan bir xil (`git diff <approve qilingan commit> HEAD` bo'sh) va bu Evidence'ga yoziladi; shunda qayta review kerak emas.",
+         tekshiruvchi: "release owner",
+         matn: "Spec PR'ida har tiket aniq bitta commit: sarlavhasi COMMIT-01 shaklida, `N` — o'sha tiket raqami. Tiketsiz commit qolmaydi. Review paytida tuzatish `fixup!` commit bo'lib qo'shiladi (JAVOB-02). Approve'dan keyin, merge'dan oldin ular bazani o'zgartirmasdan o'z tiket commit'iga qo'shiladi: `git rebase --autosquash $(git merge-base HEAD origin/dev)`. Natijadagi kod approve qilingan commit bilan bir xil (`git diff <approve qilingan commit> HEAD` bo'sh) va bu Evidence'ga yoziladi; shunda qayta review kerak emas. Approve'dan keyin baza o'zgarishi kerak bo'lsa (`dev` bilan conflict), branch MOS-01 bo'yicha rebase qilinadi va review qayta so'raladi.",
       },
       {
          id: "PR-11",

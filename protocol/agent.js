@@ -12,7 +12,7 @@ export default {
          id: "AGENT-01",
          daraja: "tavsiya",
          tekshiruvchi: "muallif",
-         matn: "Agentga bitta topshiriqda bitta tiket beriladi, spec tiketi ham. Spec tiketida agent spec branch'ida (egasining agenti) yoki o'z `<N>-<slug>` branch'ida ishlaydi (BOSH-04).",
+         matn: "Agentga bitta topshiriqda bitta tiket beriladi, spec tiketi ham. Spec tiketida agent spec branch'ida (egasining agenti) yoki yordamchi branch'da ishlaydi (BOSH-04).",
          manba: ["06#7"],
       },
       {

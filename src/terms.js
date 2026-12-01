@@ -72,7 +72,7 @@ export const terms = {
    },
    "feature branch": {
       cat: "Branch va tarix",
-      def: "Yakka tiket yoki spec uchun ochilgan qisqa muddatli branch. Nomi `<raqam>-<qisqa-nom>`.",
+      def: "Yakka tiket yoki spec uchun ochilgan qisqa muddatli branch; yordamchi branch ham feature branch. Nomi `<raqam>-<qisqa-nom>`.",
    },
    "spec branch": {
       cat: "Branch va tarix",
@@ -127,6 +127,16 @@ export const terms = {
       def: "Eski commit'ning teskarisini yangi commit sifatida qo'shadi. Tarix qayta yozilmaydi.",
       ok: "Xato commit'ni revert qildim.",
       bad: "Commit'ni o'chirib tashladim.",
+   },
+   "fixup! commit": {
+      cat: "Branch va tarix",
+      def: "Oldingi commit'ning tuzatishi: `git commit --fixup <hash>` yaratadi, sarlavhasi `fixup! <asl sarlavha>`. Autosquash uni asl commit'ga qo'shadi.",
+      ok: "Review izohini fixup! commit bilan tuzatdim.",
+   },
+   autosquash: {
+      cat: "Branch va tarix",
+      def: "Rebase paytida har `fixup!` commit'ni o'z asl commit'iga qo'shish: `git rebase --autosquash <baza>`. Commit'lar yangi hash oladi.",
+      ok: "Approve'dan keyin fixup! commit'larni autosquash qildim.",
    },
    amend: {
       cat: "Branch va tarix",

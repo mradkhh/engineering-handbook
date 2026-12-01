@@ -45,7 +45,7 @@ export default {
          id: "SPEC-07",
          daraja: "majburiy",
          tekshiruvchi: "release owner",
-         matn: "v3.0.0 dan oldin boshlangan spec eski tartibda tugatiladi: har tiket — o'z branch'i va o'z PR'i, squash-merge. Chetlanish har PR'da emas, spec issue'sida bir marta yoziladi (`Chetlanish: PR-01, BOSH-01 — v2 spec'i`) va release owner bir marta rozilik beradi. Bu chetlanish UM-09 bo'yicha yangi issue talab qilmaydi.",
+         matn: "v3.0.0 dan oldin boshlangan spec eski tartibda tugatiladi: har tiket — o'z branch'i va o'z PR'i, squash-merge. Promote'da uning har tiketi yakka tiket hisoblanadi. Chetlanish UM-04 dagidek har tiket yoki PR matnida emas, spec issue'sida bir marta yoziladi (`Chetlanish: PR-01, BOSH-01 — v2 spec'i`) va release owner bir marta rozilik beradi. Bu chetlanish UM-09 bo'yicha yangi issue talab qilmaydi.",
       },
    ],
    qarorlar: [],
