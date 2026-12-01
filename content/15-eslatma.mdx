@@ -27,10 +27,11 @@
 
 | Nima | Shakl |
 |---|---|
-| Branch | `<N>-<slug>`: `172-notification-recipients` |
-| Commit va PR sarlavhasi | `type(scope): sarlavha (#N)` |
+| Branch | `<N>-<slug>`, `N` — yakka tiket yoki spec: `172-notification-recipients` |
+| Commit sarlavhasi | `type(scope): sarlavha (#N)`, `N` — tiket |
+| PR sarlavhasi | yakka tiket — commit shaklida; spec — `<Spec nomi>: … (#P)` |
 | Turlar | `feat` `fix` `refactor` `perf` `test` `docs` `chore` `ci` `revert` |
-| PR tanasi | `Tiket: #N — …` · `Spec: #P — …` · Summary · Evidence · Merge Danger; `Closes` yo'q |
+| PR tanasi | `Tiket: #N — …` yoki `Spec: #P — …` + `Tiketlar:` · Summary · Evidence · Merge Danger; `Closes` yo'q |
 | Tiket sarlavhasi | `<Spec nomi>: …` yoki `<Soha>: …`, raqamsiz |
 | Review izohi | `blocking:` `nit:` `question:` `suggestion:` |
 
@@ -44,7 +45,7 @@ Ishni boshlashdan oldin protocol'ning saralash jadvalidan belgini toping va o'sh
 | Vaziyat | Protocol |
 |---|---|
 | Yangi g'oya yoki xato xabari | YANGI → SPEC |
-| Tiketni boshlash | BOSH → COMMIT → MOS → PUSH |
+| Tiket yoki spec'ni boshlash | BOSH → COMMIT → MOS → PUSH |
 | PR, review, merge | PR → REVIEW → JAVOB → MERGE → TOZA |
 | Migratsiya, pul, rol, CI, env, ADR | XAVF |
 | Beta'ga, prod'ga chiqarish | PROMOTE → RELIZ |
@@ -56,17 +57,17 @@ Ishni boshlashdan oldin protocol'ning saralash jadvalidan belgini toping va o'sh
 - **taqiq** — himoyalangan branch'da commit, rebase, force-push (UM-T2, COMMIT-T1).
 - **taqiq** — sir, `.env`, shaxsiy ma'lumotni commit qilish (COMMIT-T2).
 - **taqiq** — PR matnida `Closes` (PR-T1).
-- **majburiy** — bitta tiket — bitta branch — bitta PR (BOSH-01, PR-01).
+- **majburiy** — yakka tiket yoki spec — bitta branch — bitta PR (BOSH-01, PR-01); spec PR'ida tiket — bitta commit (PR-10).
 - **majburiy** — push'dan oldin lokal tekshiruv (PUSH-02).
 - **majburiy** — xavfli PR: risk label, release owner merge qiladi (XAVF-01, XAVF-03).
 - **majburiy** — qizil beta o'sha kuni yashil (BETA-01).
-- **tavsiya** — PR 400 qatordan kichik (PR-08); review bir ish kunida (REVIEW-01).
+- **tavsiya** — PR yoki spec'ning tiket commit'i 400 qatordan kichik (PR-08); review bir ish kunida (REVIEW-01).
 
 ## Branch'lar
 
 | Branch | Qanday o'zgaradi | Kim |
 |---|---|---|
-| `dev` | PR → squash-merge | Muallif |
+| `dev` | PR → squash (yakka tiket) yoki rebase (spec) | Muallif |
 | `beta` | promote: ff + push | Release owner |
 | `main` | release PR → merge commit | Release owner |
 

@@ -47,6 +47,8 @@ Reviewer PR'ni ikki o'q bo'yicha tekshiradi.
 
 <Band id="REVIEW-02" />
 
+Spec PR'ida diff katta bo'ladi, lekin u tiketlarga bo'lingan: har commit — bitta tiket. Reviewer commit'larni ketma-ket ochadi va har birini o'z tiketi bilan solishtiradi. Agent review'i ham natijani tiket bo'yicha yozadi (MERGE-01).
+
 Reviewer quyidagilarni ham ko'radi:
 
 - PR hajmi 400 qatordan oshmaydimi.
@@ -116,7 +118,7 @@ Yangi commit'lar bilan reviewer faqat yangi commit'ni o'qiydi va oldingi raundda
 
 <Band id="JAVOB-02" />
 
-`dev` bilan <Term t="conflict" /> chiqsa, branch'ni `dev`ga <Term t="rebase" /> qilish mumkin. Bu review paytida ham ruxsat etiladi. Merge'da baribir squash-merge qilinadi, shuning uchun oraliq commit'lar `dev`ga bitta commit bo'lib kiradi.
+`dev` bilan <Term t="conflict" /> chiqsa, branch'ni `dev`ga <Term t="rebase" /> qilish mumkin. Bu review paytida ham ruxsat etiladi. Yakka tiket PR'i squash-merge qilinadi, shuning uchun oraliq commit'lar `dev`ga bitta commit bo'lib kiradi. Spec PR'ida tuzatish `fixup!` commit bo'lib keladi va review tugagach o'z tiket commit'iga qo'shiladi (PR-10).
 
 <Phrase ok="Blocking izohni a1b2c3d commit'ida tuzatdim." bad="Hammasini to'g'irladim.">
 

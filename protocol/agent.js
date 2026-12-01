@@ -12,7 +12,7 @@ export default {
          id: "AGENT-01",
          daraja: "tavsiya",
          tekshiruvchi: "muallif",
-         matn: "Agentga bitta topshiriqda bitta tiket beriladi.",
+         matn: "Agentga bitta topshiriqda bitta tiket beriladi, spec tiketi ham. Spec tiketida agent spec branch'ida (egasining agenti) yoki o'z `<N>-<slug>` branch'ida ishlaydi (BOSH-04).",
          manba: ["06#7"],
       },
       {
@@ -31,7 +31,7 @@ export default {
    ],
    qarorlar: [],
    tugash: [
-      "Agentning ishi tiket branch'ida (COMMIT-T1), diff dasturchi tomonidan o'qilgan (PR-07)",
+      "Agentning ishi ish branch'ida (COMMIT-T1), diff dasturchi tomonidan o'qilgan (PR-07)",
       "Har push, merge, promote va release o'sha safardagi buyruq bilan qilingan",
    ],
    murojaat: "Agentni ishlatayotgan dasturchi; u — release owner",

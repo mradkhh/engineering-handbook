@@ -1,11 +1,11 @@
-// PR ochish: tiket kodi feature branch'da tayyor, endi u `dev`ga review uchun beriladi.
+// PR ochish: yakka tiket yoki spec kodi ish branch'ida tayyor, endi u `dev`ga review uchun beriladi.
 export default {
    kod: "PR",
    belgilar: [
-      "Tiket kodi feature branch'da commit va push qilingan, PR hali yo'q",
+      "Yakka tiket yoki spec kodi ish branch'ida commit va push qilingan, PR hali yo'q",
       "Draft PR tayyor, uni «Ready for review»ga o'tkazish kerak",
    ],
-   ijrochi: "Muallif: tiketni bajargan dasturchi yoki uning agenti",
+   ijrochi: "Muallif: yakka tiketni bajargan dasturchi yoki spec branch'ining egasi (BOSH-04), yoki ularning agenti",
    shart: [
       "Qabul mezonlari bor tiket bor (YANGI)",
       "Branch push qilingan va pre-push tekshiruvi o'tgan (PUSH)",
@@ -15,7 +15,7 @@ export default {
          id: "PR-01",
          daraja: "majburiy",
          tekshiruvchi: "reviewer",
-         matn: "Har ish integration branch'ga (`dev`) PR orqali boradi, release owner'ning o'z ishi ham. Bitta PR — bitta tiket.",
+         matn: "Har ish integration branch'ga (`dev`) PR orqali boradi, release owner'ning o'z ishi ham. Bitta PR — bitta yakka tiket yoki bitta spec (BOSH-01).",
          manba: ["04#1", "08#2"],
       },
       {
@@ -29,21 +29,21 @@ export default {
          id: "PR-03",
          daraja: "majburiy",
          tekshiruvchi: "reviewer",
-         matn: "PR sarlavhasi commit shaklida: `type(scope): sarlavha (#N)`, `N` — tiket raqami. Squash merge sarlavha oxiriga `(#PR)` qo'shadi; u o'chirilmaydi.",
+         matn: "Yakka tiket PR'ining sarlavhasi commit shaklida: `type(scope): sarlavha (#N)`, `N` — tiket raqami. Squash merge sarlavha oxiriga `(#PR)` qo'shadi; u o'chirilmaydi. Spec PR'ining sarlavhasi — spec sarlavhasi va raqami: `<Spec nomi>: <nima qilinadi> (#P)`.",
          manba: ["05#3", "08#7"],
       },
       {
          id: "PR-04",
          daraja: "majburiy",
          tekshiruvchi: "reviewer",
-         matn: "PR matni `Tiket: #N — <tiket sarlavhasi>` qatori bilan boshlanadi. Tiket spec ostida bo'lsa, keyingi qator `Spec: #P — <spec qisqa nomi>`. Boshqa repo'dagi issue `owner/repo#N` shaklida yoziladi.",
+         matn: "Yakka tiket PR'ining matni `Tiket: #N — <tiket sarlavhasi>` qatori bilan boshlanadi. Spec PR'ining matni `Spec: #P — <spec qisqa nomi>` qatori bilan boshlanadi, keyin `Tiketlar:` ro'yxati: har qatorda `#N — <tiket sarlavhasi>`. Boshqa repo'dagi issue `owner/repo#N` shaklida yoziladi.",
          manba: ["05#3", "08#8"],
       },
       {
          id: "PR-05",
          daraja: "majburiy",
          tekshiruvchi: "reviewer",
-         matn: "PR matnida Summary, Evidence va Merge Danger bo'limlari bor. Merge Danger'da nima buzilishi mumkinligi va qanday qaytarilishi yoziladi; xavf bo'lmasa «yo'q».",
+         matn: "PR matnida Summary, Evidence va Merge Danger bo'limlari bor. Merge Danger'da nima buzilishi mumkinligi va qanday qaytarilishi yoziladi; xavf bo'lmasa «yo'q». Spec PR'ida xavf qaysi tiketda ekani ko'rsatiladi.",
          manba: ["08#8"],
       },
       {
@@ -64,7 +64,7 @@ export default {
          id: "PR-08",
          daraja: "tavsiya",
          tekshiruvchi: "reviewer",
-         matn: "PR 400 o'zgargan qatordan oshmaydi. Avtomatik yaratilgan fayllar hisobga kirmaydi: lock fayllar, migratsiya snapshot'lari, generatsiya qilingan kod.",
+         matn: "Yakka tiket PR'i 400 o'zgargan qatordan oshmaydi; spec PR'ida bu chegara har tiket commit'iga qo'llanadi. Avtomatik yaratilgan fayllar hisobga kirmaydi: lock fayllar, migratsiya snapshot'lari, generatsiya qilingan kod.",
          manba: ["01#2", "08#11"],
       },
       {
@@ -73,6 +73,18 @@ export default {
          tekshiruvchi: "muallif",
          matn: "Katta yoki noaniq ishda PR birinchi kundan draft bo'lib ochiladi va tayyor bo'lganda «Ready for review»ga o'tkaziladi.",
          manba: ["08#10"],
+      },
+      {
+         id: "PR-10",
+         daraja: "majburiy",
+         tekshiruvchi: "reviewer",
+         matn: "Spec PR'ida har tiket aniq bitta commit: sarlavhasi COMMIT-01 shaklida, `N` — o'sha tiket raqami. Tiketsiz commit va `fixup!` commit qolmaydi: review tuzatishi `git commit --fixup` bilan yoziladi va review so'rashdan oldin `git rebase -i --autosquash origin/dev` bilan o'z tiket commit'iga qo'shiladi.",
+      },
+      {
+         id: "PR-11",
+         daraja: "tavsiya",
+         tekshiruvchi: "muallif",
+         matn: "Spec PR'idagi har tiket commit'i o'zicha pre-push tekshiruvidan o'tadi. Majburiy tekshiruv — PR'ning oxirgi commit'ida (PR-06).",
       },
       {
          id: "PR-T1",
@@ -98,7 +110,7 @@ export default {
    ],
    tugash: [
       "PR ochiq, draft emas, base — integration branch",
-      "PR-01 … PR-07 bajarilgan yoki ularning chetlanishi yozilgan",
+      "PR-01 … PR-07 va PR-10 bajarilgan yoki ularning chetlanishi yozilgan",
       "Reviewer belgilangan, review so'ralgan (REVIEW)",
    ],
    murojaat: "Release owner",

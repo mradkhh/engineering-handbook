@@ -1,7 +1,7 @@
-// Spec va tiketlar: bitta PR'ga sig'maydigan ish nomlangan spec va tiketlarga bo'linadi.
+// Spec va tiketlar: bitta tiketga sig'maydigan ish nomlangan spec va tiketlarga bo'linadi; spec bitta branch va bitta PR'da bajariladi.
 export default {
    kod: "SPEC",
-   belgilar: ["Ish bitta PR'ga sig'maydi yoki bir nechta mustaqil qadamdan iborat"],
+   belgilar: ["Ish bitta tiketga (bitta commit, PR-08) sig'maydi yoki bir nechta mustaqil qadamdan iborat"],
    ijrochi: "Spec muallifi (odam yoki agent); tasdiq — release owner",
    shart: ["Ish qarorlari kelishilgan (YANGI-04)"],
    bandlar: [
@@ -9,7 +9,7 @@ export default {
          id: "SPEC-01",
          daraja: "majburiy",
          tekshiruvchi: "reviewer",
-         matn: "Faqat ikki daraja: spec (ota issue, spec label'i — nomi repo profilida) va uning tiketlari. Bitta PR'ga sig'adigan ish (PR-08) — spec'siz yakka tiket.",
+         matn: "Faqat ikki daraja: spec (ota issue, spec label'i — nomi repo profilida) va uning tiketlari. Bitta tiketga sig'adigan ish (bitta commit, PR-08) — spec'siz yakka tiket. Spec butunligicha bitta branch va bitta PR'da bajariladi (BOSH-01, PR-01).",
       },
       {
          id: "SPEC-02",
@@ -22,6 +22,18 @@ export default {
          daraja: "majburiy",
          tekshiruvchi: "reviewer",
          matn: "Har tiket spec'ning sub-issue'si; tiketlar orasidagi bog'liqlik «blocked by» bog'lanishi bilan.",
+      },
+      {
+         id: "SPEC-04",
+         daraja: "tavsiya",
+         tekshiruvchi: "reviewer",
+         matn: "Tiket — vertikal bo'lak: o'zicha tekshirsa bo'ladigan natija beradi (server, interfeys va test birga). Qatlam bo'yicha bo'lish («server tiketi», «web tiketi») ishlatilmaydi.",
+      },
+      {
+         id: "SPEC-05",
+         daraja: "tavsiya",
+         tekshiruvchi: "release owner",
+         matn: "Spec taxminan bir haftalik ish yoki 6 ta tiketdan oshmaydi; oshsa, u ikkita mustaqil spec'ga bo'linadi.",
       },
    ],
    qarorlar: [],

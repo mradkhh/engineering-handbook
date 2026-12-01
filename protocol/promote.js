@@ -18,14 +18,14 @@ export default {
          id: "PROMOTE-02",
          daraja: "majburiy",
          tekshiruvchi: "release owner",
-         matn: "Navbat qadamlarga bo'linadi: risksiz tiketlar bitta qadamda; bitta spec'ning riskli tiketlari — o'z qadami, unga boshqa spec yoki oddiy tiket qo'shilmaydi; spec'siz riskli tiket — yolg'iz. Risk label'i yo'q, lekin navbat risk topgan commit ham riskli hisoblanadi.",
+         matn: "Navbat qadamlarga bo'linadi. Qadam yakka tiket commit'ida yoki spec'ning oxirgi commit'ida tugaydi: spec beta'ga yaxlit chiqadi. Risksiz yakka tiketlar va spec'lar bitta qadamda; riskli spec — o'z qadami, unga boshqa spec yoki yakka tiket qo'shilmaydi; riskli yakka tiket — yolg'iz. Risk label'i yo'q, lekin navbat risk topgan commit ham riskli hisoblanadi.",
          manba: ["11#5"],
       },
       {
          id: "PROMOTE-03",
          daraja: "majburiy",
          tekshiruvchi: "release owner",
-         matn: "Risk label'li PR `dev`ga merge qilinishidan oldin `dev`da kutib turgan ish promote qilinadi; keyin PR (yoki spec'ning riskli PR'lari ketma-ket) merge qilinib, darhol promote qilinadi. Shunda riskli guruh orasiga boshqa ish tushmaydi.",
+         matn: "Risk label'li PR `dev`ga merge qilinishidan oldin `dev`da kutib turgan ish promote qilinadi; keyin PR merge qilinib, darhol promote qilinadi. Shunda riskli PR orasiga boshqa ish tushmaydi.",
       },
       {
          id: "PROMOTE-04",

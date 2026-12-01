@@ -21,7 +21,7 @@ export default {
          id: "TOZA-03",
          daraja: "majburiy",
          tekshiruvchi: "muallif",
-         matn: "Lokal branch `git branch -d <N>-<slug>` bilan o'chiriladi. Squash-merge'dan keyin `-d` rad etsa va TOZA-01 o'tgan bo'lsa, odam uni `git branch -D` bilan o'chiradi.",
+         matn: "Lokal branch `git branch -d <N>-<slug>` bilan o'chiriladi. Squash- yoki rebase-merge'dan keyin `-d` rad etsa va TOZA-01 o'tgan bo'lsa, odam uni `git branch -D` bilan o'chiradi.",
       },
       {
          id: "TOZA-04",

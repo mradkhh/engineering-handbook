@@ -2,13 +2,13 @@
 export const book = {
    title: "Engineering Handbook",
    subtitle: "Git, ish oqimi va atamalar reglamenti",
-   version: "v2.0.0",
+   version: "v3.0.0",
    edition: "Ikkinchi nashr",
    date: "2026-11-26",
    author: "mradkhh",
    license: "CC BY 4.0",
    // Protocol (ikkinchi kitob) kitob bilan bitta versiyani oladi.
-   protocolVersion: "v2.0.0",
+   protocolVersion: "v3.0.0",
    protocolEdition: "Birinchi nashr",
 };
 

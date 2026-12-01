@@ -46,7 +46,7 @@ export default {
    qarorlar: [
       {
          keyin: "YANGI-05",
-         savol: "Ish bitta PR'ga sig'maydimi (PR-08) yoki bir nechta mustaqil qadamdanmi?",
+         savol: "Ish bitta tiketga (bitta commit, PR-08) sig'maydimi yoki bir nechta mustaqil qadamdanmi?",
          ha: "SPEC",
          yoq: null,
       },

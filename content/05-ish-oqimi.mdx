@@ -50,23 +50,31 @@ Kichik ish uchun bitta issue yetarli. Katta yoki noaniq ish uchun avval kelishuv
 
 1. Dasturchi agent bilan savol-javob qiladi (grilling). Qarorlarni odam qabul qiladi.
 2. Agent natijani <Term t="spec" /> sifatida issue'ga yozadi.
-3. Agent spec'ni <Term t="ticket">tiket</Term>larga bo'ladi. Har bir tiket — bitta PR.
+3. Agent spec'ni <Term t="ticket">tiket</Term>larga bo'ladi. Har bir tiket — vertikal bo'lak va `dev`da bitta commit. Spec'ning o'zi — bitta branch va bitta PR.
 4. Tiketlar orasidagi bog'liqlik «blocked by» bilan belgilanadi.
 
 </Steps>
 
 Bu jarayon 6-bobda batafsil.
 
+<Band id="SPEC-01" />
+
+<Band id="SPEC-04" />
+
 ## 3. Branch
 
-Har bir tiket uchun `origin/dev`dan yangi branch ochiladi. Nomi — `<tiket raqami>-<qisqa-nom>`.
+Yakka tiket yoki spec uchun `origin/dev`dan yangi branch ochiladi. Nomi — `<raqam>-<qisqa-nom>`: yakka tiket raqami yoki spec raqami.
+
+<Band id="BOSH-01" />
 
 <Terminal>{`
 $ git fetch origin
 $ git switch -c 172-notification-recipients --no-track origin/dev
 `}</Terminal>
 
-Parallel ish uchun worktree ishlatiladi (7-bob).
+Parallel ish uchun worktree ishlatiladi (7-bob). Spec branch'ida ham parallel ishlash mumkin, lekin branch'ning egasi bitta:
+
+<Band id="BOSH-04" />
 
 ## 4. Ish va commit
 
@@ -74,7 +82,9 @@ Kod testlar bilan birga yoziladi. Agent ishlatsangiz, u ham testdan boshlaydi: a
 
 <Band id="PUSH-02" />
 
-Ish paytida bir nechta commit bo'lishi mumkin. Merge'da ular bitta commit'ga aylanadi: bitta tiket — `dev`da bitta commit.
+Yakka tiketda ish paytida bir nechta commit bo'lishi mumkin. Merge'da ular bitta commit'ga aylanadi: bitta tiket — `dev`da bitta commit.
+
+Spec branch'ida har tiket o'z commit'i bilan yoziladi. Tuzatish keyinroq kerak bo'lsa, u `git commit --fixup <tiket commit'i>` bilan yoziladi va PR'dan oldin `git rebase -i --autosquash origin/dev` uni o'z tiket commit'iga qo'shadi. Natija o'sha: bitta tiket — `dev`da bitta commit.
 
 ## 5. PR
 
@@ -83,6 +93,8 @@ Ish tayyor bo'lgach, branch push qilinadi va `dev`ga <Term t="PR" /> ochiladi.
 <Band id="PR-03" />
 
 <Band id="PR-04" />
+
+<Band id="PR-10" />
 
 <Band id="PR-T1" />
 
@@ -94,7 +106,11 @@ Muallif reviewer'dan review so'raydi. Reviewer bir ish kuni ichida javob beradi.
 
 ## 7. Merge
 
-Review qaroridan keyin (MERGE-01) muallif PR'ni GitHub'da <Term t="squash-merge" /> qiladi. Natija — `dev`da bitta commit, sarlavhasi PR sarlavhasidan olinadi.
+Review qaroridan keyin (MERGE-01) muallif PR'ni GitHub'da merge qiladi.
+
+<Band id="MERGE-02" />
+
+Yakka tiket <Term t="squash-merge" /> bilan bitta commit bo'ladi, sarlavhasi PR sarlavhasidan olinadi. Spec <Term t="rebase-merge" /> bilan qo'shiladi: har tiket commit'i `dev`ga o'z sarlavhasi bilan tushadi.
 
 <Band id="XAVF-01" />
 
@@ -102,7 +118,7 @@ Issue merge bilan yopilmaydi: u kod prodga chiqqanda yopiladi (RELIZ-11). `Close
 
 ## 8. Promote
 
-Release owner odatda kuniga bir marta `dev`ni `beta`ga promote qiladi. Navbat qadamlarga bo'linadi: risksiz tiketlar birga, riskli spec guruhi alohida (PROMOTE-02). Beta'da CI va deploy ishlaydi. Dasturchi o'z ishini beta'da tekshiradi.
+Release owner odatda kuniga bir marta `dev`ni `beta`ga promote qiladi. Navbat qadamlarga bo'linadi: spec beta'ga yaxlit chiqadi, risksiz ish birga, riskli spec alohida (PROMOTE-02). Beta'da CI va deploy ishlaydi. Dasturchi o'z ishini beta'da tekshiradi.
 
 <Band id="BETA-01" />
 
@@ -116,7 +132,7 @@ Release window'da release owner `beta`ni release PR orqali `main`ga chiqaradi. G
 
 1. PR merge bo'lganini va uning oxirgi commit'i local branch uchi bilan bir xil ekanini tekshiring: `gh pr view <PR> --json state,headRefOid` va `git rev-parse <branch>`.
 2. Worktree'ni o'chiring: `git worktree remove <papka>`.
-3. Local branch'ni o'chiring: `git branch -d <N>-<slug>`. Squash-merge'dan keyin git uni «not fully merged» deb rad etishi mumkin: commit'lar `dev`da boshqa hash bilan turadi. 1-qadam o'tgan bo'lsa, `-D` bilan o'chirishni odam qiladi, agent emas.
+3. Local branch'ni o'chiring: `git branch -d <N>-<slug>`. Squash- yoki rebase-merge'dan keyin git uni «not fully merged» deb rad etishi mumkin: commit'lar `dev`da boshqa hash bilan turadi. 1-qadam o'tgan bo'lsa, `-D` bilan o'chirishni odam qiladi, agent emas.
 4. Remote branch GitHub'da merge bilan o'zi o'chadi. `fetch.prune` uning local izini o'chiradi.
 
 </Steps>
@@ -142,7 +158,8 @@ Release window'da release owner `beta`ni release PR orqali `main`ga chiqaradi. G
 ## Eslab qoling
 
 - Har bir ish qabul mezonlari bor issue'dan boshlanadi.
-- Bitta tiket — bitta branch — bitta PR — `dev`da bitta commit.
+- Yakka tiket — bitta branch — bitta PR — `dev`da bitta commit.
+- Spec — bitta branch — bitta PR; har tiket — `dev`da bitta commit.
 - Push'dan oldin local tekshiruv o'tadi.
 - Merge — muallif, xavfli PR — release owner. Promote va release — release owner.
 - «Tayyor» demang: bosqichni ayting.
