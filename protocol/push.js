@@ -1,9 +1,9 @@
-// Push: ish branch'i remote'ga yuboriladi.
+// Push: feature branch'i remote'ga yuboriladi.
 export default {
    kod: "PUSH",
-   belgilar: ["Ish branch'idagi commit'larni remote'ga push qilish kerak"],
-   ijrochi: "Ish branch'i muallifi (agent — AGENT-T1 bo'yicha buyruq bilan)",
-   shart: ["O'zgarishlar ish branch'ida commit qilingan (COMMIT)"],
+   belgilar: ["Feature branch'idagi commit'larni remote'ga push qilish kerak"],
+   ijrochi: "Feature branch'i muallifi (agent — AGENT-T1 bo'yicha buyruq bilan)",
+   shart: ["O'zgarishlar feature branch'ida commit qilingan (COMMIT)"],
    bandlar: [
       {
          id: "PUSH-01",

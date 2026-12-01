@@ -7,7 +7,7 @@ export const protokollar = [
 
    { kod: "YANGI", nom: "Yangi ish", guruh: "ish-oqimi" },
    { kod: "SPEC", nom: "Spec va tiketlar", guruh: "ish-oqimi" },
-   { kod: "BOSH", nom: "Tiketni boshlash", guruh: "ish-oqimi" },
+   { kod: "BOSH", nom: "Ishni boshlash", guruh: "ish-oqimi" },
    { kod: "COMMIT", nom: "Kod va commit", guruh: "ish-oqimi" },
    { kod: "AGENT", nom: "Agent bilan ishlash", guruh: "ish-oqimi" },
    { kod: "MOS", nom: "Dev bilan moslash", guruh: "ish-oqimi" },

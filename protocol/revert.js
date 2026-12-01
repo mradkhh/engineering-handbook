@@ -18,7 +18,7 @@ export default {
          id: "REVERT-02",
          daraja: "majburiy",
          tekshiruvchi: "reviewer",
-         matn: "Commit `git revert <hash>` bilan yaratiladi: har tiket commit'i — bitta revert. Butun spec qaytarilsa, uning tiket commit'lari teskari tartibda revert qilinadi, hammasi bitta revert PR'ida, va PR «Rebase and merge» bilan qo'shiladi. PR sarlavhasi PR-03 shaklida, turi `revert`: `revert(<scope>): <asl sarlavha> (#N)`.",
+         matn: "Commit `git revert <hash>` bilan yaratiladi: har tiket commit'i — bitta revert. Bitta tiket revert PR'i squash bilan qo'shiladi, sarlavhasi PR-03 shaklida, turi `revert`: `revert(<scope>): <asl sarlavha> (#N)`. Butun spec qaytarilsa, uning tiket commit'lari teskari tartibda revert qilinadi, hammasi bitta revert PR'ida: sarlavhasi `revert: <Spec nomi> (#P)`, har commit — `Revert \"<asl sarlavha>\"` (COMMIT-01 istisnosi), PR «Rebase and merge» bilan qo'shiladi; PR-10 unga qo'llanmaydi.",
       },
       {
          id: "REVERT-03",
@@ -42,7 +42,7 @@ export default {
    qarorlar: [],
    tugash: [
       "Revert `dev`da va promote qilingan; beta deploy statusi yashil",
-      "Asl tiket «Tayyor»da, `beta-ok`siz; tuzatish tiketi ochilgan",
+      "Har qaytarilgan tiket «Tayyor»da, `beta-ok`siz; tuzatish tiketi ochilgan",
       "Qisqa tahlil yozilgan (UM-08)",
    ],
    murojaat: "Release owner",

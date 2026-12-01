@@ -51,7 +51,7 @@ Spec PR'ida diff katta bo'ladi, lekin u tiketlarga bo'lingan: har commit — bit
 
 Reviewer quyidagilarni ham ko'radi:
 
-- PR hajmi 400 qatordan oshmaydimi.
+- PR hajmi 400 qatordan oshmaydimi (spec PR'ida — har tiket commit'i).
 - Commit va PR sarlavhasi to'g'ri shakldami.
 - Merge Danger bo'limi haqiqiy xavfni yozganmi.
 - Maxfiy ma'lumot diff'ga kirib qolmaganmi.
@@ -118,7 +118,7 @@ Yangi commit'lar bilan reviewer faqat yangi commit'ni o'qiydi va oldingi raundda
 
 <Band id="JAVOB-02" />
 
-`dev` bilan <Term t="conflict" /> chiqsa, branch'ni `dev`ga <Term t="rebase" /> qilish mumkin. Bu review paytida ham ruxsat etiladi. Yakka tiket PR'i squash-merge qilinadi, shuning uchun oraliq commit'lar `dev`ga bitta commit bo'lib kiradi. Spec PR'ida tuzatish `fixup!` commit bo'lib keladi va review tugagach o'z tiket commit'iga qo'shiladi (PR-10).
+`dev` bilan <Term t="conflict" /> chiqsa, branch'ni `dev`ga <Term t="rebase" /> qilish mumkin. Bu review paytida ham ruxsat etiladi. Yakka tiket PR'i squash-merge qilinadi, shuning uchun oraliq commit'lar `dev`ga bitta commit bo'lib kiradi. Spec PR'ida tuzatish `fixup!` commit bo'lib keladi va approve'dan keyin, merge'dan oldin o'z tiket commit'iga qo'shiladi (PR-10).
 
 <Phrase ok="Blocking izohni a1b2c3d commit'ida tuzatdim." bad="Hammasini to'g'irladim.">
 

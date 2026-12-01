@@ -74,6 +74,15 @@ export const terms = {
       cat: "Branch va tarix",
       def: "Yakka tiket yoki spec uchun ochilgan qisqa muddatli branch. Nomi `<raqam>-<qisqa-nom>`.",
    },
+   "spec branch": {
+      cat: "Branch va tarix",
+      def: "Spec'ning hamma tiketlari bajariladigan feature branch. Nomi `<spec raqami>-<qisqa-nom>`. Bitta egasi bor: faqat u commit, push va rebase qiladi.",
+      ok: "Tiket commit'ini spec branch'iga cherry-pick qildim.",
+   },
+   "yordamchi branch": {
+      cat: "Branch va tarix",
+      def: "Spec branch'idan ochilgan, bitta tiket uchun branch: boshqa odam yoki parallel agent ishlaydi. PR olmaydi; ega uning commit'ini spec branch'iga cherry-pick qiladi.",
+   },
    "integration branch": {
       cat: "Branch va tarix",
       def: "Tayyor ishlar yig'iladigan branch. Bizda — `dev`.",

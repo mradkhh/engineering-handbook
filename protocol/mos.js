@@ -1,15 +1,15 @@
-// Dev bilan moslash: ish branch'i integration branch'ning yangi holatiga olib kelinadi.
+// Dev bilan moslash: feature branch'i integration branch'ning yangi holatiga olib kelinadi.
 export default {
    kod: "MOS",
-   belgilar: ["`dev`ga yangi commit'lar kirgan va ish branch'ini yangilash kerak", "PR'da conflict bor"],
-   ijrochi: "Ish branch'i muallifi",
+   belgilar: ["`dev`ga yangi commit'lar kirgan va feature branch'ini yangilash kerak", "PR'da conflict bor"],
+   ijrochi: "Feature branch'i muallifi",
    shart: ["Ish papkasi toza: o'zgarishlar commit qilingan"],
    bandlar: [
       {
          id: "MOS-01",
          daraja: "majburiy",
          tekshiruvchi: "reviewer",
-         matn: "Ish branch'i faqat `git fetch origin` va `git rebase origin/dev` bilan yangilanadi; integration branch ish branch'iga merge qilinmaydi.",
+         matn: "Feature branch'i faqat `git fetch origin` va `git rebase origin/dev` bilan yangilanadi; integration branch feature branch'iga merge qilinmaydi. Yordamchi branch (BOSH-04) shu yo'l bilan spec branch'iga rebase qilinadi.",
          manba: ["07#5"],
       },
       {
@@ -48,7 +48,7 @@ export default {
          yoq: null,
       },
    ],
-   tugash: ["Ish branch'i `origin/dev` ustida; push qilingan bo'lsa, GIT-06 bo'yicha push qilingan"],
+   tugash: ["Feature branch'i `origin/dev` ustida; push qilingan bo'lsa, GIT-06 bo'yicha push qilingan"],
    murojaat: "Release owner",
    handbook: ["7", "12"],
 };

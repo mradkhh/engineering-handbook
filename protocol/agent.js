@@ -31,7 +31,7 @@ export default {
    ],
    qarorlar: [],
    tugash: [
-      "Agentning ishi ish branch'ida (COMMIT-T1), diff dasturchi tomonidan o'qilgan (PR-07)",
+      "Agentning ishi feature branch'ida (COMMIT-T1), diff dasturchi tomonidan o'qilgan (PR-07)",
       "Har push, merge, promote va release o'sha safardagi buyruq bilan qilingan",
    ],
    murojaat: "Agentni ishlatayotgan dasturchi; u — release owner",

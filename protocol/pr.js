@@ -1,8 +1,8 @@
-// PR ochish: yakka tiket yoki spec kodi ish branch'ida tayyor, endi u `dev`ga review uchun beriladi.
+// PR ochish: yakka tiket yoki spec kodi feature branch'ida tayyor, endi u `dev`ga review uchun beriladi.
 export default {
    kod: "PR",
    belgilar: [
-      "Yakka tiket yoki spec kodi ish branch'ida commit va push qilingan, PR hali yo'q",
+      "Yakka tiket yoki spec kodi feature branch'ida commit va push qilingan, PR hali yo'q",
       "Draft PR tayyor, uni «Ready for review»ga o'tkazish kerak",
    ],
    ijrochi: "Muallif: yakka tiketni bajargan dasturchi yoki spec branch'ining egasi (BOSH-04), yoki ularning agenti",
@@ -36,7 +36,7 @@ export default {
          id: "PR-04",
          daraja: "majburiy",
          tekshiruvchi: "reviewer",
-         matn: "Yakka tiket PR'ining matni `Tiket: #N — <tiket sarlavhasi>` qatori bilan boshlanadi. Spec PR'ining matni `Spec: #P — <spec qisqa nomi>` qatori bilan boshlanadi, keyin `Tiketlar:` ro'yxati: har qatorda `#N — <tiket sarlavhasi>`. Boshqa repo'dagi issue `owner/repo#N` shaklida yoziladi.",
+         matn: "Yakka tiket PR'ining matni `Tiket: #N — <tiket sarlavhasi>` qatori bilan boshlanadi. Spec PR'ining matni `Spec: #P — <spec qisqa nomi>` qatori bilan boshlanadi, keyin `Tiketlar:` ro'yxati: har qatorda `#N — <tiket sarlavhasi>`. Spec merge qilingandan keyingi tiket PR'i (SPEC-06) — `Tiket:` qatori, keyin `Spec: #P — <spec qisqa nomi>`. Boshqa repo'dagi issue `owner/repo#N` shaklida yoziladi.",
          manba: ["05#3", "08#8"],
       },
       {
@@ -78,7 +78,7 @@ export default {
          id: "PR-10",
          daraja: "majburiy",
          tekshiruvchi: "reviewer",
-         matn: "Spec PR'ida har tiket aniq bitta commit: sarlavhasi COMMIT-01 shaklida, `N` — o'sha tiket raqami. Tiketsiz commit va `fixup!` commit qolmaydi: review tuzatishi `git commit --fixup` bilan yoziladi va review so'rashdan oldin `git rebase -i --autosquash origin/dev` bilan o'z tiket commit'iga qo'shiladi.",
+         matn: "Spec PR'ida har tiket aniq bitta commit: sarlavhasi COMMIT-01 shaklida, `N` — o'sha tiket raqami. Tiketsiz commit qolmaydi. Review paytida tuzatish `fixup!` commit bo'lib qo'shiladi (JAVOB-02). Approve'dan keyin, merge'dan oldin ular bazani o'zgartirmasdan o'z tiket commit'iga qo'shiladi: `git rebase --autosquash $(git merge-base HEAD origin/dev)`. Natijadagi kod approve qilingan commit bilan bir xil (`git diff <approve qilingan commit> HEAD` bo'sh) va bu Evidence'ga yoziladi; shunda qayta review kerak emas.",
       },
       {
          id: "PR-11",

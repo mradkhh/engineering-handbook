@@ -25,7 +25,7 @@ export default {
          id: "PROMOTE-03",
          daraja: "majburiy",
          tekshiruvchi: "release owner",
-         matn: "Risk label'li PR `dev`ga merge qilinishidan oldin `dev`da kutib turgan ish promote qilinadi; keyin PR merge qilinib, darhol promote qilinadi. Shunda riskli PR orasiga boshqa ish tushmaydi.",
+         matn: "Risk label'li PR (yakka tiket yoki riskli spec PR'i) `dev`ga merge qilinishidan oldin `dev`da kutib turgan ish promote qilinadi; keyin PR merge qilinib, darhol promote qilinadi. Shunda riskli PR orasiga boshqa ish tushmaydi.",
       },
       {
          id: "PROMOTE-04",

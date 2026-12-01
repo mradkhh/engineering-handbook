@@ -16,7 +16,7 @@ export default {
          id: "MERGE-02",
          daraja: "majburiy",
          tekshiruvchi: "release owner",
-         matn: "Yakka tiket PR'i `dev`ga «Squash and merge» bilan qo'shiladi; commit sarlavhasi PR sarlavhasi (PR-03). Spec PR'i «Rebase and merge» bilan qo'shiladi: `dev`ga har tiketning bitta commit'i tushadi (PR-10).",
+         matn: "Yakka tiket PR'i `dev`ga «Squash and merge» bilan qo'shiladi; commit sarlavhasi PR sarlavhasi (PR-03). Spec PR'i «Rebase and merge» bilan qo'shiladi: `dev`ga har tiketning bitta commit'i tushadi (PR-10). Revert PR'i — REVERT-02 bo'yicha.",
       },
       {
          id: "MERGE-03",

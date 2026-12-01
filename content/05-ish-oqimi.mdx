@@ -84,7 +84,7 @@ Kod testlar bilan birga yoziladi. Agent ishlatsangiz, u ham testdan boshlaydi: a
 
 Yakka tiketda ish paytida bir nechta commit bo'lishi mumkin. Merge'da ular bitta commit'ga aylanadi: bitta tiket — `dev`da bitta commit.
 
-Spec branch'ida har tiket o'z commit'i bilan yoziladi. Tuzatish keyinroq kerak bo'lsa, u `git commit --fixup <tiket commit'i>` bilan yoziladi va PR'dan oldin `git rebase -i --autosquash origin/dev` uni o'z tiket commit'iga qo'shadi. Natija o'sha: bitta tiket — `dev`da bitta commit.
+Spec branch'ida har tiket o'z commit'i bilan yoziladi. Review'da tuzatish kerak bo'lsa, u `git commit --fixup <tiket commit'i>` bilan yoziladi. Approve'dan keyin, merge'dan oldin autosquash uni o'z tiket commit'iga qo'shadi (PR-10). Natija o'sha: bitta tiket — `dev`da bitta commit.
 
 ## 5. PR
 

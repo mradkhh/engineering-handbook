@@ -1,4 +1,4 @@
-// Ishni boshlash: tasdiqlangan yakka tiket yoki spec bo'yicha ish branch'i ochiladi.
+// Ishni boshlash: tasdiqlangan yakka tiket yoki spec bo'yicha feature branch'i ochiladi.
 export default {
    kod: "BOSH",
    belgilar: ["Tasdiqlangan yakka tiket yoki spec bo'yicha ishni boshlash kerak"],
@@ -16,7 +16,7 @@ export default {
          id: "BOSH-02",
          daraja: "majburiy",
          tekshiruvchi: "muallif",
-         matn: "Branch integration branch'ning remote holatidan ochiladi (`git fetch origin`, `git switch -c <N>-<slug> --no-track origin/dev`). Nomi `<N>-<slug>`: `N` — yakka tiket yoki spec raqami, `slug` — inglizcha, kebab-case, 2–5 so'z.",
+         matn: "Branch integration branch'ning remote holatidan ochiladi (`git fetch origin`, `git switch -c <N>-<slug> --no-track origin/dev`). Nomi `<N>-<slug>`: `N` — yakka tiket yoki spec raqami, `slug` — inglizcha, kebab-case, 2–5 so'z. Istisno — yordamchi branch (BOSH-04): u spec branch'idan ochiladi.",
          manba: ["07#2", "08#1"],
       },
       {
@@ -29,7 +29,7 @@ export default {
          id: "BOSH-04",
          daraja: "majburiy",
          tekshiruvchi: "reviewer",
-         matn: "Spec branch'ining bitta egasi bor — spec'ni bajarayotgan dasturchi. Spec branch'iga faqat egasi commit va push qiladi, uni faqat egasi rebase qiladi. Boshqa odam yoki parallel agent tiketni spec branch'idan ochilgan o'z `<N>-<slug>` branch'ida bajaradi (`N` — tiket raqami); egasi uning commit'ini spec branch'iga oladi.",
+         matn: "Spec branch'ining bitta egasi bor — spec'ni bajarayotgan dasturchi. Spec branch'iga faqat egasi commit va push qiladi, uni faqat egasi rebase qiladi. Boshqa odam yoki parallel agent tiketni yordamchi branch'da bajaradi: `<N>-<slug>` (`N` — tiket raqami), spec branch'idan ochiladi va PR olmaydi. Ega tiket commit'ini spec branch'iga `git cherry-pick` qiladi; yordamchi branch TOZA-05 bo'yicha o'chiriladi.",
       },
       {
          id: "BOSH-T1",
@@ -47,7 +47,7 @@ export default {
          yoq: null,
       },
    ],
-   tugash: ["Ish branch'i BOSH-02 bo'yicha ochilgan; spec branch'ining egasi ma'lum (BOSH-04)"],
+   tugash: ["Feature branch'i BOSH-02 bo'yicha ochilgan; spec branch'ining egasi ma'lum (BOSH-04)"],
    murojaat: "Release owner",
    handbook: ["5", "7", "8"],
 };

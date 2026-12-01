@@ -163,15 +163,22 @@ Spec PR'ida commit'lar — tiketlar. Reviewer PR'ni commit-ma-commit o'qiydi, ha
 
 <Band id="PR-10" />
 
-Review'da tuzatish so'ralsa, u o'sha tiket commit'iga qo'shiladi:
+Review paytida tuzatish alohida `fixup!` commit bo'lib qo'shiladi: reviewer faqat yangi commit'ni o'qiydi (JAVOB-02).
 
 <Terminal>{`
 $ git commit --fixup <tiket commit'ining hash'i>
-$ git rebase -i --autosquash origin/dev
-$ git push --force-with-lease
+$ git push
 `}</Terminal>
 
-Spec branch'ini faqat egasi rebase va force-push qiladi (BOSH-04).
+Approve'dan keyin, merge'dan oldin ega `fixup!` commit'larni o'z tiket commit'lariga qo'shadi. Baza o'zgarmaydi, shuning uchun kod approve qilingani bilan bir xil qoladi:
+
+<Terminal>{`
+$ git rebase --autosquash $(git merge-base HEAD origin/dev)
+$ git diff <approve qilingan commit> HEAD   # bo'sh bo'lishi shart
+$ git push --force-with-lease --force-if-includes
+`}</Terminal>
+
+`git rebase --autosquash` interaktiv emas, agent ham ishlata oladi (git 2.44+). Spec branch'ini faqat egasi rebase va force-push qiladi (BOSH-04).
 
 <Band id="PR-11" />
 

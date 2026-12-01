@@ -14,20 +14,22 @@ Spec endi bitta branch va bitta PR'da bajariladi; tiket — spec PR'idagi bitta 
 - Spec PR'ining sarlavhasi `<Spec nomi>: … (#P)`, matni `Spec: #P — …` va `Tiketlar:` ro'yxati bilan (PR-03, PR-04); Merge Danger xavf qaysi tiketda ekanini aytadi (PR-05). PR-08 dagi 400 qator spec PR'ida har tiket commit'iga qo'llanadi.
 - Spec PR'i commit-ma-commit, har tiketning qabul mezonlari bilan ko'riladi (REVIEW-02); agent review'i natijani tiket bo'yicha yozadi (MERGE-01).
 - Promote qadami faqat yakka tiket commit'ida yoki spec'ning oxirgi commit'ida tugaydi: spec beta'ga yaxlit chiqadi; riskli spec — o'z qadami (PROMOTE-02, PROMOTE-03).
-- Revert: tiket commit'i — bitta revert; butun spec — commit'lari teskari tartibda, bitta revert PR'ida, rebase-merge bilan (REVERT-01 … REVERT-04).
-- Agentga spec tiketi ham bittadan beriladi (AGENT-01). «Tiket branch'i» o'rniga «ish branch'i» (COMMIT, PUSH, MOS, GIT, AGENT).
+- Revert: tiket commit'i — bitta revert, PR'i squash bilan; butun spec — commit'lari teskari tartibda, bitta revert PR'ida (`revert: <Spec nomi> (#P)`), rebase-merge bilan (REVERT-01 … REVERT-04, MERGE-02).
+- Review paytida spec PR'iga tuzatish `fixup!` commit bo'lib qo'shiladi; autosquash approve'dan keyin, bazani o'zgartirmasdan, kod approve qilinganidan farq qilmasligi Evidence'da (JAVOB-02, PR-10).
+- Yordamchi branch spec branch'idan ochiladi va unga rebase qilinadi (BOSH-02, MOS-01 istisnosi); TOZA-01 unga TOZA-05 orqali qo'llanadi. TOZA-03: rebase-merge'dan keyin ham `-d` rad etishi mumkin.
+- PR-04: spec merge qilingandan keyingi tiket PR'i `Tiket:` va `Spec:` qatorlari bilan. REVIEW-03: PR-10 ham tekshiriladi. PROMOTE-03: «yakka tiket yoki riskli spec PR'i».
+- Agentga spec tiketi ham bittadan beriladi (AGENT-01). «Tiket branch'i» o'rniga «feature branch» (COMMIT, PUSH, MOS, GIT, AGENT, PR, BOSH); BOSH kartasining nomi «Ishni boshlash».
 
 ### Qo'shildi
 
-- BOSH-04: spec branch'ining bitta egasi; boshqa odam yoki parallel agent spec branch'idan ochilgan o'z `<N>-<slug>` branch'ida ishlaydi.
-- PR-10: spec PR'ida har tiket aniq bitta commit, tiketsiz va `fixup!` commit yo'q (`--autosquash`). PR-11 (tavsiya): har tiket commit'i o'zicha pre-push tekshiruvidan o'tadi.
+- BOSH-04: spec branch'ining bitta egasi; boshqa odam yoki parallel agent yordamchi branch'da ishlaydi, ega commit'ni cherry-pick qiladi. TOZA-05: yordamchi branch `git cherry` tekshiruvidan keyin PR'siz o'chiriladi.
+- SPEC-06: spec merge qilingandan keyin ochilgan tiket — yakka tiket oqimida. SPEC-07: v3.0.0 dan oldin boshlangan spec eski tartibda tugaydi, chetlanish spec issue'sida bir marta.
+- PR-10: spec PR'i merge qilinganda har tiket aniq bitta commit, tiketsiz commit yo'q. PR-11 (tavsiya): har tiket commit'i o'zicha pre-push tekshiruvidan o'tadi.
 - SPEC-04 (tavsiya): tiket — vertikal bo'lak. SPEC-05 (tavsiya): spec ~1 haftalik ish yoki 6 tiketdan oshmaydi.
 - MOS-04 (tavsiya): uzoq spec branch'i kuniga bir marta rebase qilinadi.
-- Lug'atda «rebase-merge»; «spec», «ticket», «feature branch», «squash-merge» ta'riflari yangilandi. 3, 4, 5, 6, 7, 8, 9, 11, 12, 15-boblar va Ilova A yangi modelga moslandi.
+- Lug'atda «rebase-merge», «spec branch», «yordamchi branch»; «spec», «ticket», «feature branch», «squash-merge» ta'riflari yangilandi. 3, 4, 5, 6, 7, 8, 9, 11, 12, 15-boblar va Ilova A yangi modelga moslandi.
 
-### O'tish
-
-v3.0.0 dan oldin boshlangan spec eski tartibda (har tiket — o'z PR'i) tugatilishi mumkin; bunday PR'da `Chetlanish: PR-01, BOSH-01 — v2 spec'i` qatori yoziladi (UM-04).
+Handbook — uchinchi nashr, Protocol — ikkinchi nashr.
 
 ## v2.0.0 — 2026-11-26
 
